@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUXÍLIO PRO</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:linear-gradient(145deg,#08000e,#260b3d,#08000e);
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+
+.pagina{
+ width:100%;
+ max-width:420px;
+ padding:25px;
+ border:2px solid #963cff;
+ border-radius:20px;
+ background:#160b21;
+ box-shadow:0 0 25px #963cff66;
+ text-align:center;
+}
+
+h1{color:#c78aff;letter-spacing:3px}
+
+.sub{color:#b99bcf;font-size:12px}
+
+input{
+ width:100%;
+ padding:15px;
+ border:1px solid #a34aff;
+ border-radius:10px;
+ background:#09040f;
+ color:white;
+ margin-top:20px;
+}
+
+button{
+ cursor:pointer;
+ padding:15px;
+ border:1px solid #a64aff;
+ border-radius:10px;
+ background:#28113d;
+ color:white;
+ font-weight:bold;
+}
+
+.entrar{
+ width:100%;
+ margin-top:15px;
+ background:#8129d6;
+}
+
+button.ativo{
+ background:#922fff;
+ box-shadow:0 0 15px #a64aff;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:25px;
+}
+
+.oculto{display:none}
+
+#mensagens{
+ background:#08040d;
+ border:1px solid #8e35e8;
+ border-radius:10px;
+ padding:12px;
+ margin-top:20px;
+ text-align:left;
+ font-size:12px;
+ height:140px;
+ overflow-y:auto;
+ color:#c68cff;
+}
+
+#contador{
+ color:#d4a6ff;
+ font-size:13px;
+ font-weight:bold;
+}
+
+#resultado{
+ color:#c17aff;
+ margin-top:25px;
+ font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="pagina" id="login">
+
+<h1>MAFIA AUXÍLIO</h1>
+<p class="sub">SISTEMA DE ACESSO POR KEY</p>
+
+<input
+type="password"
+id="senha"
+placeholder="DIGITE SUA SENHA">
+
+<button class="entrar" id="botaoEntrar" onclick="entrar()">
+ENTRAR COM A SENHA
+</button>
+
+<p id="aviso">KEY VÁLIDA POR 24 HORAS</p>
+
+<p id="contador"></p>
+
+</div>
+
+<!-- PAINEL -->
+<div class="pagina oculto" id="painel">
+
+<h1>AUXÍLIO PRO</h1>
+<p class="sub">PAINEL DE TESTE</p>
+
+<div class="grid">
+
+<button onclick="ativarBotao(this)">MAIS CAPA</button>
+
+<button onclick="ativarBotao(this)">MENOS PEITO</button>
+
+<button onclick="ativarBotao(this)">BONECO RAPIDO</button>
+
+<button onclick="ativarBotao(this)">CAPA NO PESCOÇO</button>
+
+<button onclick="ativarBotao(this)">VERSÃO XITADO</button>
+
+<button id="ativar" onclick="ativarSistema()">
+ATIVAR NO FF
+</button>
+
+</div>
+
+<div id="mensagens" class="oculto"></div>
+
+<p class="sub">SIMULAÇÃO VISUAL</p>
+
+</div>
+
+<!-- FINAL -->
+<div class="pagina oculto" id="final">
+
+<h1>AUXÍLIO PRO</h1>
+
+<h2>VOCÊ PODE ABRIR SEU JOGO</h2>
+
+<div id="resultado">
+SISTEMA CONCEDIDO E ATIVADO
+</div>
+
+</div>
+
+<script>
+
+// CONFIGURAÇÃO DA KEY
+
+const senhaInicial = "mafia-2026-vendas";
+const senhaNova = "1day-key-auxilio-mafia1";
+
+const DURACAO = 24 * 60 * 60 * 1000;
+
+let inicio = Date.now();
+let senhaAtual = senhaInicial;
+let bloqueado = false;
+let expirou = false;
+
+// CONTADOR DE 24 HORAS
+
+function atualizarTempo(){
+
+ let restante = DURACAO - (Date.now() - inicio);
+
+ if(restante <= 0 && !expirou){
+
+  expirou = true;
+  senhaAtual = senhaNova;
+
+  document.getElementById("aviso").innerText =
+  "KEY ACABADA! SENHA ALTERADA.";
+
+ }
+
+ if(!expirou){
+
+  let horas = Math.floor(restante / 3600000);
+
+  let minutos = Math.floor((restante % 3600000) / 60000);
+
+  let segundos = Math.floor((restante % 60000) / 1000);
+
+  document.getElementById("contador").innerText =
+  "A SENHA DA KEY SERA MUDADA EM... " +
+  String(horas).padStart(2,"0") + ":" +
+  String(minutos).padStart(2,"0") + ":" +
+  String(segundos).padStart(2,"0");
+
+ }else{
+
+  document.getElementById("contador").innerText =
+  "KEY ACABADA";
+
+ }
+
+}
+
+setInterval(atualizarTempo,1000);
+atualizarTempo();
+
+// LOGIN
+
+function entrar(){
+
+ if(bloqueado)return;
+
+ atualizarTempo();
+
+ let digitada = document.getElementById("senha").value;
+
+ if(digitada === senhaAtual){
+
+  document.getElementById("login").classList.add("oculto");
+
+  document.getElementById("painel").classList.remove("oculto");
+
+ }else{
+
+  bloqueado = true;
+
+  document.getElementById("senha").disabled = true;
+
+  document.getElementById("botaoEntrar").disabled = true;
+
+  document.getElementById("aviso").innerText =
+  "SENHA INCORRETA! ACESSO BLOQUEADO.";
+
+ }
+
+}
+
+// BOTÕES ROXOS
+
+function ativarBotao(botao){
+
+ botao.classList.toggle("ativo");
+
+}
+
+// ATIVAÇÃO DE 5 SEGUNDOS
+
+function ativarSistema(){
+
+ const botao = document.getElementById("ativar");
+
+ const mensagens = document.getElementById("mensagens");
+
+ botao.disabled = true;
+
+ botao.classList.add("ativo");
+
+ mensagens.classList.remove("oculto");
+
+ const textos = [
+ "[SYS] Iniciando sistema...",
+ "[OK] Verificando elementos...",
+ "[SYS] Carregando módulos...",
+ "[OK] Preparando componentes...",
+ "[SYS] Sincronizando parâmetros...",
+ "[OK] Finalizando ativação..."
+ ];
+
+ let i = 0;
+
+ function carregar(){
+
+  if(i < textos.length){
+
+   let linha = document.createElement("p");
+
+   linha.innerText = textos[i];
+
+   mensagens.appendChild(linha);
+
+   mensagens.scrollTop = mensagens.scrollHeight;
+
+   i++;
+
+   setTimeout(carregar,800);
+
+  }else{
+
+   setTimeout(function(){
+
+    document.getElementById("painel").classList.add("oculto");
+
+    document.getElementById("final").classList.remove("oculto");
+
+   },200);
+
+  }
+
+ }
+
+ carregar();
+
+}
+
+</script>
+
+</body>
+</html>
